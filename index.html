@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIK Products - Banking System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="gradient-bg min-h-screen">
+    <div class="main-container" style="scrollbar-width: none; -ms-overflow-style: none;">
+        <!-- Welcome Page -->
+        <div id="welcomePage" class="page-section">
+            <div class="text-center max-w-xl mx-auto fade-in">
+                <div class="mb-8">
+                    <h1 class="text-6xl md:text-8xl font-bold text-white mb-4 welcome-hover">🏦 MIK PRODUCTS</h1>
+                    <p class="text-lg md:text-xl text-white/90 welcome-text">Banking Solutions</p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-blue-900/80 to-purple-900/80 backdrop-blur-xl rounded-2xl p-6 mb-8 border-2 border-white/90 shadow-2xl">
+                    <h2 class="text-xl font-bold text-white mb-3">🌟 Welcome to MIK Banking</h2>
+                    <p class="text-white/90 text-sm mb-4">Your trusted partner for complete financial solutions</p>
+                    <div class="text-white/90 text-xs space-y-2">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-yellow-400">🔐</span>
+                            <span>Bank-grade security with 256-bit encryption</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-green-400">📞</span>
+                            <span>24/7 customer support in multiple languages</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-blue-400">💰</span>
+                            <span>Competitive loan rates starting from 5.5%</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-purple-400">⚡</span>
+                            <span>Instant transactions and real-time updates</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-orange-400">📱</span>
+                            <span>Mobile-first design for all devices</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-pink-400">🏆</span>
+                            <span>Award-winning banking services since 1997</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <button onclick="enterSystem()" class="bg-black/60 hover:bg-black/80 backdrop-blur-xl text-white font-bold py-3 px-6 rounded-xl text-lg transition duration-300 transform hover:scale-105 border-2 border-white/90 shadow-xl">
+                    Enter System →
+                </button>
+            </div>
+        </div>
+
+        <!-- Main System -->
+        <div id="mainSystem" class="hidden page-section">
+            <!-- Header -->
+            <div class="text-center mb-4">
+                <h1 class="text-2xl md:text-3xl font-bold text-white mb-2" style="text-shadow: 3px 3px 6px rgba(0,0,0,0.8), 0 0 10px rgba(255,255,255,0.3);">🏦 MIK PRODUCTS</h1>
+                <p class="text-base md:text-lg text-white mb-0" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.7);">Banking Management System</p>
+            </div>
+
+            <!-- Main Menu -->
+            <div id="mainMenu" class="w-full max-w-2xl mx-auto bg-black/70 backdrop-blur-xl rounded-2xl card-shadow p-4 md:p-6 border-2 border-white/90 shadow-2xl">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-3">
+                    <h2 class="text-lg md:text-xl font-semibold text-white flex-1">MIK Banking Services</h2>
+                    <button onclick="goToWelcome()" class="bg-gray-600/95 hover:bg-gray-700/95 backdrop-blur-lg text-white px-4 py-2 rounded-lg transition-all duration-200 border-2 border-white/60 shadow-lg active:scale-95 cursor-pointer text-sm whitespace-nowrap flex-shrink-0">
+                        ← Welcome
+                    </button>
+                </div>
+                <div class="text-center mb-4">
+                    <div class="bg-black/60 p-3 rounded-lg mb-4 border-2 border-white/80 shadow-lg">
+                        <p class="text-white font-medium mb-1 text-sm">SERVICES AVAILABLE:</p>
+                        <p class="text-white/90 text-xs">Complete banking solutions with advanced financial tools</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button onclick="showOperation('deposit')" class="bg-green-500/80 hover:bg-green-600/80 backdrop-blur-lg text-white font-semibold py-3 px-4 rounded-xl transition duration-300 transform hover:scale-105 border border-white/20 text-sm">
+                        💰 Deposit Money
+                    </button>
+                    <button onclick="showOperation('withdraw')" class="bg-red-500/80 hover:bg-red-600/80 backdrop-blur-lg text-white font-semibold py-3 px-4 rounded-xl transition duration-300 transform hover:scale-105 border border-white/20 text-sm">
+                        💳 Withdraw Money
+                    </button>
+                    <button onclick="showOperation('both')" class="bg-purple-500/80 hover:bg-purple-600/80 backdrop-blur-lg text-white font-semibold py-3 px-4 rounded-xl transition duration-300 transform hover:scale-105 border border-white/20 text-sm">
+                        🔄 Both Operations
+                    </button>
+                    <button onclick="showLoanPlans()" class="bg-orange-500/80 hover:bg-orange-600/80 backdrop-blur-lg text-white font-semibold py-3 px-4 rounded-xl transition duration-300 transform hover:scale-105 border border-white/20 text-sm">
+                        🏠 Loan Plans
+                    </button>
+                    <button onclick="showLoanCalculator()" class="bg-blue-500/80 hover:bg-blue-600/80 backdrop-blur-lg text-white font-semibold py-3 px-4 rounded-xl transition duration-300 transform hover:scale-105 border border-white/20 sm:col-span-2 text-sm">
+                        🧮 Loan Calculator
+                    </button>
+                </div>
+            </div>
+
+            <!-- Operation Forms -->
+            <div id="operationForm" class="max-w-2xl mx-auto bg-black/70 backdrop-blur-xl rounded-2xl card-shadow p-8 border-2 border-white/90 shadow-2xl hidden">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 gap-3">
+                    <h3 id="operationTitle" class="text-xl sm:text-2xl font-semibold text-white flex-1"></h3>
+                    <button onclick="showMainMenu()" class="bg-gray-600/95 hover:bg-gray-700/95 backdrop-blur-lg text-white px-4 py-2 rounded-lg transition-all duration-200 border-2 border-white/60 shadow-lg active:scale-95 cursor-pointer whitespace-nowrap flex-shrink-0 text-sm">
+                        ← Back
+                    </button>
+                </div>
+
+                <form id="bankForm" onsubmit="processTransaction(event)" class="space-y-6">
+                    <div>
+                        <label class="block text-white font-medium mb-2">💼 Current Account Balance</label>
+                        <input type="number" id="currentAmount" step="0.01" min="0" required 
+                               class="w-full px-4 py-3 bg-white/90 border-2 border-gray-300 rounded-lg text-gray-800 placeholder-gray-500 focus:ring-2 focus:ring-blue-500 focus:border-blue-400 backdrop-blur-xl shadow-lg font-medium">
+                    </div>
+
+                    <div id="depositSection" class="hidden">
+                        <label class="block text-white font-medium mb-2">💰 Amount to Deposit</label>
+                        <input type="number" id="depositAmount" step="0.01" min="0.01" 
+                               class="w-full px-4 py-3 bg-white/90 border-2 border-gray-300 rounded-lg text-gray-800 placeholder-gray-500 focus:ring-2 focus:ring-green-500 focus:border-green-400 backdrop-blur-xl shadow-lg font-medium">
+                    </div>
+
+                    <div id="withdrawSection" class="hidden">
+                        <label class="block text-white font-medium mb-2">💳 Amount to Withdraw</label>
+                        <input type="number" id="withdrawAmount" step="0.01" min="0.01" 
+                               class="w-full px-4 py-3 bg-white/90 border-2 border-gray-300 rounded-lg text-gray-800 placeholder-gray-500 focus:ring-2 focus:ring-red-500 focus:border-red-400 backdrop-blur-xl shadow-lg font-medium">
+                    </div>
+
+                    <div id="branchSection">
+                        <label class="block text-white font-medium mb-2">🏢 Branch Number (Optional)</label>
+                        <input type="text" id="branchNumber" placeholder="Enter branch number" 
+                               class="w-full px-4 py-3 bg-white/90 border-2 border-gray-300 rounded-lg text-gray-800 placeholder-gray-500 focus:ring-2 focus:ring-blue-500 focus:border-blue-400 backdrop-blur-xl shadow-lg font-medium">
+                    </div>
+
+                    <button type="submit" class="w-full bg-blue-600/80 hover:bg-blue-700/80 backdrop-blur-lg text-white font-semibold py-4 px-6 rounded-xl transition duration-300 transform hover:scale-105 border border-white/20">
+                        Process Transaction
+                    </button>
+                </form>
+            </div>
+
+            <!-- Receipt -->
+            <div id="receipt" class="max-w-2xl mx-auto bg-black/70 backdrop-blur-xl rounded-2xl card-shadow p-8 border-2 border-white/90 shadow-2xl hidden">
+                <div class="receipt-paper p-6 rounded-lg border-2 border-dashed border-gray-300">
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold text-gray-800">🏦 MEEZAN BANK</h3>
+                        <p class="text-lg font-semibold text-gray-600">TRANSACTION RECEIPT</p>
+                        <div class="w-full h-px bg-gray-400 my-4"></div>
+                    </div>
+
+                    <div id="receiptContent" class="space-y-3 text-gray-700">
+                        <!-- Receipt content will be populated here -->
+                    </div>
+
+                    <div class="w-full h-px bg-gray-400 my-4"></div>
+                    <div class="text-center text-sm text-gray-600">
+                        <p>City: Karachi</p>
+                        <p>Contact No: 0321-232323</p>
+                        <p class="mt-2 font-medium">Thank you for banking with us!</p>
+                    </div>
+                </div>
+
+                <div class="flex space-x-3 mt-6">
+                    <button onclick="downloadReceipt()" class="flex-1 bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 px-4 rounded-xl transition duration-300">
+                        📥 Download
+                    </button>
+                    <button onclick="printReceipt()" class="flex-1 bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-4 rounded-xl transition duration-300">
+                        🖨️ Print
+                    </button>
+                    <button onclick="showMainMenu()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-xl transition duration-300">
+                        🏠 New Transaction
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loan Calculator -->
+            <div id="loanCalculator" class="max-w-2xl mx-auto bg-black/70 backdrop-blur-xl rounded-2xl card-shadow p-8 border-2 border-white/90 shadow-2xl hidden">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 gap-3">
+                    <h3 class="text-xl sm:text-2xl font-semibold text-white flex-1">🧮 Loan Calculator</h3>
+                    <button onclick="showMainMenu()" class="bg-gray-600/95 hover:bg-gray-700/95 backdrop-blur-lg text-white px-4 py-2 rounded-lg transition-all duration-200 border-2 border-white/60 shadow-lg active:scale-95 cursor-pointer whitespace-nowrap flex-shrink-0 text-sm">
+                        ← Back
+                    </button>
+                </div>
+
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-white font-medium mb-2">💰 Loan Amount ($)</label>
+                        <input type="number" id="loanAmount" min="1000" max="1000000" value="50000" 
+                               class="w-full px-4 py-3 bg-white/90 border-2 border-gray-300 rounded-lg text-gray-800 placeholder-gray-500 focus:ring-2 focus:ring-blue-500 focus:border-blue-400 backdrop-blur-xl shadow-lg font-medium">
+                    </div>
+
+                    <div>
+                        <label class="block text-white font-medium mb-2">📊 Interest Rate (% per year)</label>
+                        <input type="number" id="interestRate" min="1" max="30" step="0.1" value="8.5" 
+                               class="w-full px-4 py-3 bg-white/90 border-2 border-gray-300 rounded-lg text-gray-800 placeholder-gray-500 focus:ring-2 focus:ring-blue-500 focus:border-blue-400 backdrop-blur-xl shadow-lg font-medium">
+                    </div>
+
+                    <div>
+                        <label class="block text-white font-medium mb-2">⏰ Loan Term (years)</label>
+                        <input type="number" id="loanTerm" min="1" max="30" value="5" 
+                               class="w-full px-4 py-3 bg-white/90 border-2 border-gray-300 rounded-lg text-gray-800 placeholder-gray-500 focus:ring-2 focus:ring-blue-500 focus:border-blue-400 backdrop-blur-xl shadow-lg font-medium">
+                    </div>
+
+                    <button onclick="calculateLoan()" class="w-full bg-blue-600/80 hover:bg-blue-700/80 backdrop-blur-lg text-white font-semibold py-4 px-6 rounded-xl transition duration-300 transform hover:scale-105 border border-white/20">
+                        Calculate Monthly Payment
+                    </button>
+
+                    <div id="calculatorResults" class="bg-black/60 p-6 rounded-lg border-2 border-white/80 backdrop-blur-lg shadow-lg hidden">
+                        <h4 class="text-lg font-bold text-white mb-4">📋 Calculation Results</h4>
+                        <div class="space-y-3 text-white">
+                            <div class="flex justify-between">
+                                <span>Monthly Payment:</span>
+                                <span id="monthlyPayment" class="font-bold text-green-300"></span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Total Amount Paid:</span>
+                                <span id="totalAmount" class="font-bold text-blue-300"></span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Total Interest:</span>
+                                <span id="totalInterest" class="font-bold text-red-300"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loan Plans -->
+            <div id="loanPlans" class="max-w-4xl mx-auto bg-black/70 backdrop-blur-xl rounded-2xl card-shadow p-8 border-2 border-white/90 shadow-2xl hidden">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 gap-3">
+                    <h3 class="text-xl sm:text-2xl font-semibold text-white flex-1">💳 Available Loan Plans</h3>
+                    <button onclick="showMainMenu()" class="bg-gray-600/95 hover:bg-gray-700/95 backdrop-blur-lg text-white px-4 py-2 rounded-lg transition-all duration-200 border-2 border-white/60 shadow-lg active:scale-95 cursor-pointer whitespace-nowrap flex-shrink-0 text-sm">
+                        ← Back
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                    <!-- Personal Loan -->
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-xl border border-blue-200">
+                        <div class="text-center mb-4">
+                            <div class="text-4xl mb-2">👤</div>
+                            <h4 class="text-xl font-bold text-blue-800">Personal Loan</h4>
+                        </div>
+                        <div class="space-y-3 text-sm text-gray-700">
+                            <div class="flex justify-between">
+                                <span>Amount:</span>
+                                <span class="font-semibold">$5,000 - $50,000</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Interest Rate:</span>
+                                <span class="font-semibold text-green-600">8.5% - 12%</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Duration:</span>
+                                <span class="font-semibold">1 - 5 years</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Processing:</span>
+                                <span class="font-semibold">2-3 days</span>
+                            </div>
+                        </div>
+                        <button onclick="applyLoan('Personal Loan')" class="w-full mt-4 bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg transition duration-300">
+                            Apply Now
+                        </button>
+                    </div>
+
+                    <!-- Home Loan -->
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-xl border border-green-200">
+                        <div class="text-center mb-4">
+                            <div class="text-4xl mb-2">🏠</div>
+                            <h4 class="text-xl font-bold text-green-800">Home Loan</h4>
+                        </div>
+                        <div class="space-y-3 text-sm text-gray-700">
+                            <div class="flex justify-between">
+                                <span>Amount:</span>
+                                <span class="font-semibold">$50,000 - $500,000</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Interest Rate:</span>
+                                <span class="font-semibold text-green-600">6.5% - 9%</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Duration:</span>
+                                <span class="font-semibold">10 - 30 years</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Processing:</span>
+                                <span class="font-semibold">7-10 days</span>
+                            </div>
+                        </div>
+                        <button onclick="applyLoan('Home Loan')" class="w-full mt-4 bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-lg transition duration-300">
+                            Apply Now
+                        </button>
+                    </div>
+
+                    <!-- Car Loan -->
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-xl border border-purple-200">
+                        <div class="text-center mb-4">
+                            <div class="text-4xl mb-2">🚗</div>
+                            <h4 class="text-xl font-bold text-purple-800">Car Loan</h4>
+                        </div>
+                        <div class="space-y-3 text-sm text-gray-700">
+                            <div class="flex justify-between">
+                                <span>Amount:</span>
+                                <span class="font-semibold">$10,000 - $80,000</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Interest Rate:</span>
+                                <span class="font-semibold text-green-600">7% - 10%</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Duration:</span>
+                                <span class="font-semibold">2 - 7 years</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Processing:</span>
+                                <span class="font-semibold">3-5 days</span>
+                            </div>
+                        </div>
+                        <button onclick="applyLoan('Car Loan')" class="w-full mt-4 bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded-lg transition duration-300">
+                            Apply Now
+                        </button>
+                    </div>
+
+                    <!-- Business Loan -->
+                    <div class="bg-gradient-to-br from-orange-50 to-orange-100 p-6 rounded-xl border border-orange-200">
+                        <div class="text-center mb-4">
+                            <div class="text-4xl mb-2">💼</div>
+                            <h4 class="text-xl font-bold text-orange-800">Business Loan</h4>
+                        </div>
+                        <div class="space-y-3 text-sm text-gray-700">
+                            <div class="flex justify-between">
+                                <span>Amount:</span>
+                                <span class="font-semibold">$25,000 - $1M</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Interest Rate:</span>
+                                <span class="font-semibold text-green-600">9% - 15%</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Duration:</span>
+                                <span class="font-semibold">1 - 10 years</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Processing:</span>
+                                <span class="font-semibold">5-7 days</span>
+                            </div>
+                        </div>
+                        <button onclick="applyLoan('Business Loan')" class="w-full mt-4 bg-orange-600 hover:bg-orange-700 text-white py-2 px-4 rounded-lg transition duration-300">
+                            Apply Now
+                        </button>
+                    </div>
+
+                    <!-- Education Loan -->
+                    <div class="bg-gradient-to-br from-indigo-50 to-indigo-100 p-6 rounded-xl border border-indigo-200">
+                        <div class="text-center mb-4">
+                            <div class="text-4xl mb-2">🎓</div>
+                            <h4 class="text-xl font-bold text-indigo-800">Education Loan</h4>
+                        </div>
+                        <div class="space-y-3 text-sm text-gray-700">
+                            <div class="flex justify-between">
+                                <span>Amount:</span>
+                                <span class="font-semibold">$5,000 - $100,000</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Interest Rate:</span>
+                                <span class="font-semibold text-green-600">5% - 8%</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Duration:</span>
+                                <span class="font-semibold">5 - 15 years</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Processing:</span>
+                                <span class="font-semibold">3-4 days</span>
+                            </div>
+                        </div>
+                        <button onclick="applyLoan('Education Loan')" class="w-full mt-4 bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg transition duration-300">
+                            Apply Now
+                        </button>
+                    </div>
+
+                    <!-- Emergency Loan -->
+                    <div class="bg-gradient-to-br from-red-50 to-red-100 p-6 rounded-xl border border-red-200">
+                        <div class="text-center mb-4">
+                            <div class="text-4xl mb-2">🚨</div>
+                            <h4 class="text-xl font-bold text-red-800">Emergency Loan</h4>
+                        </div>
+                        <div class="space-y-3 text-sm text-gray-700">
+                            <div class="flex justify-between">
+                                <span>Amount:</span>
+                                <span class="font-semibold">$1,000 - $25,000</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Interest Rate:</span>
+                                <span class="font-semibold text-green-600">10% - 18%</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Duration:</span>
+                                <span class="font-semibold">6 months - 3 years</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Processing:</span>
+                                <span class="font-semibold">Same day</span>
+                            </div>
+                        </div>
+                        <button onclick="applyLoan('Emergency Loan')" class="w-full mt-4 bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-lg transition duration-300">
+                            Apply Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="max-w-2xl mx-auto bg-red-900/80 backdrop-blur-xl border-2 border-red-400/90 text-white px-6 py-4 rounded-xl shadow-xl hidden">
+                <div class="flex items-center">
+                    <span class="text-2xl mr-3">⚠️</span>
+                    <span id="errorText"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
