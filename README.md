@@ -26,7 +26,7 @@ It supports deposits, withdrawals, loan calculations, EMI generation, and profes
 ---
 
 ## 🔗 Live Demo
-[Insert your GitHub Pages or demo link here]  
+[https://muhmmmadirtizakhan.github.io/MIK-Banking-System/]  
 
 ---
 
